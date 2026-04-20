@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-to-transcription"
+version = "0.1.0"
+description = "Extrai áudio de vídeo e transcreve localmente com faster-whisper"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper>=1.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+transcrever = "video_to_transcription.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
